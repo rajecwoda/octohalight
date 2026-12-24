@@ -8,6 +8,11 @@ $(function() {
 
 
         self.click = function () {
+            self.state(
+                self.state() === "nf nf-md-lightbulb"
+                  ? "nf nf-md-lightbulb_outline"
+                  : "nf nf-md-lightbulb"
+              );
             $.ajax({
                 url: API_BASEURL + "plugin/octohalight",
                 type: "POST",
@@ -16,17 +21,18 @@ $(function() {
                     command: "toggle"
                 }),
                 contentType: "application/json; charset=UTF-8",
-                success: function (data, status) {}
+                success: function (data, status) {
+                    self.updateState();
+                }
             });
-
-            self.updateState();
         };
 
         self.state = ko.observable("nf nf-md-lightbulb_outline");
 
-        setInterval(function() {
+        self.poll = function() {
             self.updateState();
-        }, 5000);
+            setTimeout(self.poll, 5000);
+        };
 
         this.updateState = function () {
             $.ajax({
@@ -50,6 +56,7 @@ $(function() {
             });
         };
 
+        self.poll();
     }
 
     // This is how our plugin registers itself with the application, by adding some configuration
