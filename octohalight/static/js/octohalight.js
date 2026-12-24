@@ -9,7 +9,10 @@ $(function() {
 
 
         self.click = function () {
+<<<<<<< HEAD
             clearTimeout(self.pollTimer);
+=======
+>>>>>>> 384a2da1a2135699d059181f967fc05daec3a500
             self.state(
                 self.state() === "nf nf-md-lightbulb"
                   ? "nf nf-md-lightbulb_outline"
@@ -23,8 +26,13 @@ $(function() {
                     command: "toggle"
                 }),
                 contentType: "application/json; charset=UTF-8",
+<<<<<<< HEAD
                 complete: function (data, status) {
                     self.pollTimer = setTimeout(self.poll, 5000);
+=======
+                success: function (data, status) {
+                    self.updateState();
+>>>>>>> 384a2da1a2135699d059181f967fc05daec3a500
                 }
             });
         };
@@ -32,9 +40,14 @@ $(function() {
         self.state = ko.observable("nf nf-md-lightbulb_outline");
 
         self.poll = function() {
+<<<<<<< HEAD
             clearTimeout(self.pollTimer);
             self.updateState();
             self.pollTimer = setTimeout(self.poll, 5000);
+=======
+            self.updateState();
+            setTimeout(self.poll, 5000);
+>>>>>>> 384a2da1a2135699d059181f967fc05daec3a500
         };
 
         this.updateState = function () {
