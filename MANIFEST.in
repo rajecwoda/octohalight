@@ -1,0 +1,4 @@
+include README.md
+recursive-include octohalight/templates *
+recursive-include octohalight/translations *
+recursive-include octohalight/static *

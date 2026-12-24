@@ -1,0 +1,31 @@
+<form class="form-horizontal">
+    <div class="control-group">
+        <label class="control-label">{{ _('home-assistant token') }}</label>
+        <div class="controls">
+            <input type="text" class="input-block-level" data-bind="value: settings.plugins.octohalight.token">
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label">{{ _('home-assistant base url') }}</label>
+        <div class="controls">
+            <input type="text" class="input-block-level" data-bind="value: settings.plugins.octohalight.base_url">
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label">{{ _('home-assistant light id') }}</label>
+        <div class="controls">
+            <input type="text" class="input-block-level" data-bind="value: settings.plugins.octohalight.light_id">
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label">{{ _('home-assistant light id') }}</label>
+        <div class="controls">
+            <textarea id="ha-ca-pem" rows="8" class="input-xxlarge"
+                      placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"
+                      data-bind="value: settings.plugins.octohalight.ca_pem"></textarea>
+            <span class="help-block">
+                {{ _('Optional. Paste your root or intermediate CA certificate to trust a private HTTPS endpoint.') }}
+            </span>
+        </div>
+    </div>
+</form>

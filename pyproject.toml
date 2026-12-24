@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octohalight"
+version = "0.1.0"
+description = "TODO"
+authors = [
+    {name = "Michal Rajnik", email = "rajnik.michal10@gmail.com"}
+]
+readme = {file = "README.md", content-type = "text/markdown"}
+dynamic = [
+    "license"
+]
+
+requires-python = ">=3.7, <4"
+
+# any additional requirements (besides OctoPrint) should be listed here
+dependencies = []
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octohalight",
+    "octohalight.*"
+]
+
+[project.entry-points."octoprint.plugin"]
+octohalight = "octohalight"
+
+[project.urls]
+Homepage = "https://github.com/rajecwoda/octohalight"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin"
+]

@@ -1,0 +1,69 @@
+$(function() {
+    function OctoHaLightViewModel(parameters) {
+        var self = this;
+
+        self.settings = parameters[0];
+
+
+
+
+        self.click = function () {
+            $.ajax({
+                url: API_BASEURL + "plugin/octohalight",
+                type: "POST",
+                dataType: "json",
+                data: JSON.stringify({
+                    command: "toggle"
+                }),
+                contentType: "application/json; charset=UTF-8",
+                success: function (data, status) {}
+            });
+
+            self.updateState();
+        };
+
+        self.state = ko.observable("nf nf-md-lightbulb_outline");
+
+        setInterval(function() {
+            self.updateState();
+        }, 1000);
+
+        this.updateState = function () {
+            $.ajax({
+                url: API_BASEURL + "plugin/octohalight",
+                type: "POST",
+                dataType: "json",
+                data: JSON.stringify({
+                    command: "state"
+                }),
+                contentType: "application/json; charset=UTF-8",
+                success: function (data, status) {
+                    if(status == "success") {
+                        if(data.state == "on") {
+                            self.state("nf nf-md-lightbulb");
+                        }
+                        else {
+                            self.state("nf nf-md-lightbulb_outline");
+                        }
+                    }
+                }
+            });
+        };
+
+    }
+
+    // This is how our plugin registers itself with the application, by adding some configuration
+    // information to the global variable OCTOPRINT_VIEWMODELS
+    OCTOPRINT_VIEWMODELS.push([
+        // This is the constructor to call for instantiating the plugin
+        OctoHaLightViewModel,
+
+        // This is a list of dependencies to inject into the plugin, the order which you request
+        // here is the order in which the dependencies will be injected into your view model upon
+        // instantiation via the parameters argument
+        ["settingsViewModel"],
+
+        // Finally, this is the list of selectors for all elements we want this view model to be bound to.
+        ["#navbar_plugin_octohalight"]
+    ]);
+});
