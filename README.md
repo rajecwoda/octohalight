@@ -7,7 +7,7 @@ a simple plugin to control a light in home assistant throu octoprint
 Install via the bundled [Plugin Manager](https://docs.octoprint.org/en/main/bundledplugins/pluginmanager.html)
 or manually using this URL:
 
-    https://github.com/rajecwoda/octohalight/archive/main.zip
+   https://github.com/rajecwoda/octohalight/archive/refs/heads/main.zip
 
 
 ## Configuration
