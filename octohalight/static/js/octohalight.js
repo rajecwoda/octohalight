@@ -26,7 +26,7 @@ $(function() {
 
         setInterval(function() {
             self.updateState();
-        }, 1000);
+        }, 5000);
 
         this.updateState = function () {
             $.ajax({
